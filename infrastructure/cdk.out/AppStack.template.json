@@ -1,0 +1,6399 @@
+{
+ "Description": "Micro Blogging Application Stack",
+ "Resources": {
+  "UserPool6BA7E5F2": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "verified_email",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": false
+    },
+    "AutoVerifiedAttributes": [
+     "email"
+    ],
+    "EmailVerificationMessage": "The verification code to your new account is {####}",
+    "EmailVerificationSubject": "Verify your new account",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 8,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": false,
+      "RequireUppercase": true
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": true,
+      "Name": "email",
+      "Required": true
+     },
+     {
+      "Mutable": true,
+      "Name": "preferred_username",
+      "Required": true
+     }
+    ],
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "The verification code to your new account is {####}",
+     "EmailSubject": "Verify your new account",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UserPool/Resource"
+   }
+  },
+  "UserPoolUserPoolClient40176907": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AllowedOAuthFlows": [
+     "implicit",
+     "code"
+    ],
+    "AllowedOAuthFlowsUserPoolClient": true,
+    "AllowedOAuthScopes": [
+     "profile",
+     "phone",
+     "email",
+     "openid",
+     "aws.cognito.signin.user.admin"
+    ],
+    "CallbackURLs": [
+     "https://example.com"
+    ],
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_PASSWORD_AUTH",
+     "ALLOW_ADMIN_USER_PASSWORD_AUTH",
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "PreventUserExistenceErrors": "ENABLED",
+    "SupportedIdentityProviders": [
+     "COGNITO"
+    ],
+    "UserPoolId": {
+     "Ref": "UserPool6BA7E5F2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UserPool/UserPoolClient/Resource"
+   }
+  },
+  "IdentityPool": {
+   "Type": "AWS::Cognito::IdentityPool",
+   "Properties": {
+    "AllowUnauthenticatedIdentities": false,
+    "CognitoIdentityProviders": [
+     {
+      "ClientId": {
+       "Ref": "UserPoolUserPoolClient40176907"
+      },
+      "ProviderName": {
+       "Fn::GetAtt": [
+        "UserPool6BA7E5F2",
+        "ProviderName"
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/IdentityPool"
+   }
+  },
+  "AuthenticatedRole86104F1A": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRoleWithWebIdentity",
+       "Condition": {
+        "StringEquals": {
+         "cognito-identity.amazonaws.com:aud": {
+          "Ref": "IdentityPool"
+         }
+        },
+        "ForAnyValue:StringLike": {
+         "cognito-identity.amazonaws.com:amr": "authenticated"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Federated": "cognito-identity.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/AuthenticatedRole/Resource"
+   }
+  },
+  "AuthenticatedRoleDefaultPolicy8B1AC271": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CommentLikesTable90A78C91",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "CommentsTableBBDBF0A8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "FollowsTable7B81FE10",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "LikesTable9511B0A4",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentLikesTable90A78C91",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentsTableBBDBF0A8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FollowsTable7B81FE10",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "LikesTable9511B0A4",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AuthenticatedRoleDefaultPolicy8B1AC271",
+    "Roles": [
+     {
+      "Ref": "AuthenticatedRole86104F1A"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/AuthenticatedRole/DefaultPolicy/Resource"
+   }
+  },
+  "IdentityPoolRoleAttachment": {
+   "Type": "AWS::Cognito::IdentityPoolRoleAttachment",
+   "Properties": {
+    "IdentityPoolId": {
+     "Ref": "IdentityPool"
+    },
+    "Roles": {
+     "authenticated": {
+      "Fn::GetAtt": [
+       "AuthenticatedRole86104F1A",
+       "Arn"
+      ]
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/IdentityPoolRoleAttachment"
+   }
+  },
+  "UsersTable9725E9C8": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "username",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "username-index",
+      "KeySchema": [
+       {
+        "AttributeName": "username",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UsersTable/Resource"
+   }
+  },
+  "PostsTableC82B36F0": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "createdAt",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "userId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "userId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/PostsTable/Resource"
+   }
+  },
+  "LikesTable9511B0A4": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "postId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "postId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "postId",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "postId",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikesTable/Resource"
+   }
+  },
+  "CommentsTableBBDBF0A8": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "id",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "postId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "createdAt",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "postId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "postId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "id",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CommentsTable/Resource"
+   }
+  },
+  "CommentLikesTable90A78C91": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "commentId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "commentId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "commentId",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "commentId",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CommentLikesTable/Resource"
+   }
+  },
+  "FollowsTable7B81FE10": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "followerId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "followeeId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "followee-index",
+      "KeySchema": [
+       {
+        "AttributeName": "followeeId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "followerId",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "followerId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "followeeId",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/FollowsTable/Resource"
+   }
+  },
+  "MicroBloggingApi546F5920": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "API for Micro Blogging application",
+    "Name": "Micro Blogging API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Resource"
+   }
+  },
+  "MicroBloggingApiDeployment27CB88BD4c00ab26c23b30c9f20af2a42d5130aa": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "API for Micro Blogging application",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "DependsOn": [
+    "MicroBloggingApiauthloginOPTIONS763D3E04",
+    "MicroBloggingApiauthloginPOSTCDA48F2E",
+    "MicroBloggingApiauthlogin03AE2AD5",
+    "MicroBloggingApiauthOPTIONSED4EE510",
+    "MicroBloggingApiauthregisterOPTIONS48A92167",
+    "MicroBloggingApiauthregisterPOSTE2D65165",
+    "MicroBloggingApiauthregister00A388B6",
+    "MicroBloggingApiauth7DA4919B",
+    "MicroBloggingApicommentscommentIdDELETE2EC5352C",
+    "MicroBloggingApicommentscommentIdlikeOPTIONS04F8057C",
+    "MicroBloggingApicommentscommentIdlikePOST98DBA90A",
+    "MicroBloggingApicommentscommentIdlikeE3F77B37",
+    "MicroBloggingApicommentscommentIdOPTIONSDB560A4C",
+    "MicroBloggingApicommentscommentIdC7354215",
+    "MicroBloggingApicommentsOPTIONS7E6BBEDA",
+    "MicroBloggingApicommentsD9D218E6",
+    "MicroBloggingApiOPTIONSF16EB433",
+    "MicroBloggingApipostspostIdcommentsGET6F31F572",
+    "MicroBloggingApipostspostIdcommentsOPTIONSA7BEED49",
+    "MicroBloggingApipostspostIdcommentsPOSTC45A7DB8",
+    "MicroBloggingApipostspostIdcommentsB67C4396",
+    "MicroBloggingApipostspostIdlikeOPTIONS3DE3BEBD",
+    "MicroBloggingApipostspostIdlikePOST3BD0C04C",
+    "MicroBloggingApipostspostIdlike0F38E546",
+    "MicroBloggingApipostspostIdOPTIONS770E35A5",
+    "MicroBloggingApipostspostIdD02F4D19",
+    "MicroBloggingApipostsGET699A8DF9",
+    "MicroBloggingApipostsOPTIONSB5C7B1C6",
+    "MicroBloggingApipostsPOST84CA9959",
+    "MicroBloggingApiposts418AB04A",
+    "MicroBloggingApiusersuserIdfollowOPTIONS1B379C3F",
+    "MicroBloggingApiusersuserIdfollowPOST486D9291",
+    "MicroBloggingApiusersuserIdfollowD3795219",
+    "MicroBloggingApiusersuserIdfollowingGET8C462158",
+    "MicroBloggingApiusersuserIdfollowingOPTIONS66639B38",
+    "MicroBloggingApiusersuserIdfollowing66D5A05C",
+    "MicroBloggingApiusersuserIdGET9363FA02",
+    "MicroBloggingApiusersuserIdOPTIONS1448F2EA",
+    "MicroBloggingApiusersuserIdpostsGET3A540F13",
+    "MicroBloggingApiusersuserIdpostsOPTIONS7C49AE29",
+    "MicroBloggingApiusersuserIdpostsCDDBF408",
+    "MicroBloggingApiusersuserIdPUT79E0E987",
+    "MicroBloggingApiusersuserIdB9F056B8",
+    "MicroBloggingApiusersuserIdunfollowOPTIONS94D3CC51",
+    "MicroBloggingApiusersuserIdunfollowPOST69DF75D5",
+    "MicroBloggingApiusersuserIdunfollow239278BF",
+    "MicroBloggingApiusersOPTIONSA7C3BCC8",
+    "MicroBloggingApiusers3CE2D77C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "MicroBloggingApiDeploymentStageprod11C6ED1B": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "MicroBloggingApiDeployment27CB88BD4c00ab26c23b30c9f20af2a42d5130aa"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    },
+    "StageName": "prod"
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "MicroBloggingApiOPTIONSF16EB433": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "MicroBloggingApi546F5920",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiauth7DA4919B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroBloggingApi546F5920",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "auth",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/Resource"
+   }
+  },
+  "MicroBloggingApiauthOPTIONSED4EE510": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiauth7DA4919B"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiauthregister00A388B6": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiauth7DA4919B"
+    },
+    "PathPart": "register",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/register/Resource"
+   }
+  },
+  "MicroBloggingApiauthregisterOPTIONS48A92167": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiauthregister00A388B6"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/register/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiauthregisterPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTauthregister63C46AD3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "RegisterFunction735506DF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/auth/register"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/register/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..auth.register"
+   }
+  },
+  "MicroBloggingApiauthregisterPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTauthregisterCA89171D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "RegisterFunction735506DF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/auth/register"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/register/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..auth.register"
+   }
+  },
+  "MicroBloggingApiauthregisterPOSTE2D65165": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "RegisterFunction735506DF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiauthregister00A388B6"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/register/POST/Resource"
+   }
+  },
+  "MicroBloggingApiauthlogin03AE2AD5": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiauth7DA4919B"
+    },
+    "PathPart": "login",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/login/Resource"
+   }
+  },
+  "MicroBloggingApiauthloginOPTIONS763D3E04": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiauthlogin03AE2AD5"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/login/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiauthloginPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTauthlogin7EB09FFF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LoginFunction66F090C6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/auth/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/login/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..auth.login"
+   }
+  },
+  "MicroBloggingApiauthloginPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTauthloginDD0CFA31": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LoginFunction66F090C6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/auth/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/login/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..auth.login"
+   }
+  },
+  "MicroBloggingApiauthloginPOSTCDA48F2E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "LoginFunction66F090C6",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiauthlogin03AE2AD5"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/auth/login/POST/Resource"
+   }
+  },
+  "MicroBloggingApiusers3CE2D77C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroBloggingApi546F5920",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "users",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/Resource"
+   }
+  },
+  "MicroBloggingApiusersOPTIONSA7C3BCC8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusers3CE2D77C"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdB9F056B8": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiusers3CE2D77C"
+    },
+    "PathPart": "{userId}",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdOPTIONS1448F2EA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserId00506138": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetProfileFunction8A105C24",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/GET/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}"
+   }
+  },
+  "MicroBloggingApiusersuserIdGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdB2FF6BFC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetProfileFunction8A105C24",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/GET/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}"
+   }
+  },
+  "MicroBloggingApiusersuserIdGET9363FA02": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetProfileFunction8A105C24",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/GET/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdPUTApiPermissionAppStackMicroBloggingApiFF188F7CPUTusersuserIdAE1A950F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UpdateProfileFunction2A160882",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/PUT/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/PUT/ApiPermission.AppStackMicroBloggingApiFF188F7C.PUT..users.{userId}"
+   }
+  },
+  "MicroBloggingApiusersuserIdPUTApiPermissionTestAppStackMicroBloggingApiFF188F7CPUTusersuserIdF7A2B83F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UpdateProfileFunction2A160882",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/PUT/users/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/PUT/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.PUT..users.{userId}"
+   }
+  },
+  "MicroBloggingApiusersuserIdPUT79E0E987": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UpdateProfileFunction2A160882",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/PUT/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowD3795219": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "PathPart": "follow",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/follow/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowOPTIONS1B379C3F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdfollowD3795219"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/follow/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTusersuserIdfollow4B00D2E7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "FollowUserFunctionD86228D7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/users/*/follow"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.follow"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTusersuserIdfollowCFA7F8B1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "FollowUserFunctionD86228D7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/users/*/follow"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.follow"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowPOST486D9291": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "FollowUserFunctionD86228D7",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdfollowD3795219"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdunfollow239278BF": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "PathPart": "unfollow",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdunfollowOPTIONS94D3CC51": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdunfollow239278BF"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdunfollowPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTusersuserIdunfollow4AC8C99E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UnfollowUserFunction2E9DAACA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/users/*/unfollow"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.unfollow"
+   }
+  },
+  "MicroBloggingApiusersuserIdunfollowPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTusersuserIdunfollow3DA99CED": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "UnfollowUserFunction2E9DAACA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/users/*/unfollow"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.unfollow"
+   }
+  },
+  "MicroBloggingApiusersuserIdunfollowPOST69DF75D5": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "UnfollowUserFunction2E9DAACA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdunfollow239278BF"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowing66D5A05C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "PathPart": "following",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/following/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowingOPTIONS66639B38": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdfollowing66D5A05C"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/following/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowingGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserIdfollowing3417991E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CheckFollowingFunctionF22CC9B0",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/GET/users/*/following"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.following"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowingGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdfollowing0E333FE0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CheckFollowingFunctionF22CC9B0",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/GET/users/*/following"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.following"
+   }
+  },
+  "MicroBloggingApiusersuserIdfollowingGET8C462158": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "CheckFollowingFunctionF22CC9B0",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdfollowing66D5A05C"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdpostsCDDBF408": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiusersuserIdB9F056B8"
+    },
+    "PathPart": "posts",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/posts/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdpostsOPTIONS7C49AE29": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdpostsCDDBF408"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/posts/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApiusersuserIdpostsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserIdposts6B167E69": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetPostsFunctionC3346FC5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/GET/users/*/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.posts"
+   }
+  },
+  "MicroBloggingApiusersuserIdpostsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdposts095F5B64": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetPostsFunctionC3346FC5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/GET/users/*/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.posts"
+   }
+  },
+  "MicroBloggingApiusersuserIdpostsGET3A540F13": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetPostsFunctionC3346FC5",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiusersuserIdpostsCDDBF408"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/Resource"
+   }
+  },
+  "MicroBloggingApiposts418AB04A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroBloggingApi546F5920",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "posts",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/Resource"
+   }
+  },
+  "MicroBloggingApipostsOPTIONSB5C7B1C6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApiposts418AB04A"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApipostsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETpostsD74A7E6B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetPostsFunctionC3346FC5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/GET/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..posts"
+   }
+  },
+  "MicroBloggingApipostsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETpostsCCA51859": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetPostsFunctionC3346FC5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/GET/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..posts"
+   }
+  },
+  "MicroBloggingApipostsGET699A8DF9": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetPostsFunctionC3346FC5",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiposts418AB04A"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/GET/Resource"
+   }
+  },
+  "MicroBloggingApipostsPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTposts00A41A19": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CreatePostFunction56510812",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts"
+   }
+  },
+  "MicroBloggingApipostsPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostsBDA328FB": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CreatePostFunction56510812",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/posts"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts"
+   }
+  },
+  "MicroBloggingApipostsPOST84CA9959": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "CreatePostFunction56510812",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApiposts418AB04A"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/POST/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdD02F4D19": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApiposts418AB04A"
+    },
+    "PathPart": "{postId}",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdOPTIONS770E35A5": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdD02F4D19"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdlike0F38E546": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApipostspostIdD02F4D19"
+    },
+    "PathPart": "like",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/like/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdlikeOPTIONS3DE3BEBD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdlike0F38E546"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/like/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdlikePOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTpostspostIdlike95CEABD6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LikePostFunctionEAEFAE85",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/posts/*/like"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.like"
+   }
+  },
+  "MicroBloggingApipostspostIdlikePOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostspostIdlike4AF45867": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LikePostFunctionEAEFAE85",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/posts/*/like"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.like"
+   }
+  },
+  "MicroBloggingApipostspostIdlikePOST3BD0C04C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "LikePostFunctionEAEFAE85",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdlike0F38E546"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsB67C4396": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApipostspostIdD02F4D19"
+    },
+    "PathPart": "comments",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsOPTIONSA7BEED49": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdcommentsB67C4396"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTpostspostIdcomments705AE901": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CreateCommentFunction2CCB21BA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/posts/*/comments"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.comments"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostspostIdcomments8CE0C606": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "CreateCommentFunction2CCB21BA",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/posts/*/comments"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.comments"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsPOSTC45A7DB8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "CreateCommentFunction2CCB21BA",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdcommentsB67C4396"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/Resource"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETpostspostIdcomments916D36D9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetCommentsFunction51A1C6FC",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/GET/posts/*/comments"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..posts.{postId}.comments"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETpostspostIdcommentsE4919ADF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetCommentsFunction51A1C6FC",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/GET/posts/*/comments"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..posts.{postId}.comments"
+   }
+  },
+  "MicroBloggingApipostspostIdcommentsGET6F31F572": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetCommentsFunction51A1C6FC",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApipostspostIdcommentsB67C4396"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/Resource"
+   }
+  },
+  "MicroBloggingApicommentsD9D218E6": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "MicroBloggingApi546F5920",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "comments",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/Resource"
+   }
+  },
+  "MicroBloggingApicommentsOPTIONS7E6BBEDA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApicommentsD9D218E6"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdC7354215": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApicommentsD9D218E6"
+    },
+    "PathPart": "{commentId}",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdOPTIONSDB560A4C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApicommentscommentIdC7354215"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdlikeE3F77B37": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "MicroBloggingApicommentscommentIdC7354215"
+    },
+    "PathPart": "like",
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/like/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdlikeOPTIONS04F8057C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "MicroBloggingApicommentscommentIdlikeE3F77B37"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/like/OPTIONS/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdlikePOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTcommentscommentIdlike17206790": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LikeCommentFunction5DDE105E",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/POST/comments/*/like"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..comments.{commentId}.like"
+   }
+  },
+  "MicroBloggingApicommentscommentIdlikePOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTcommentscommentIdlike35719EEF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LikeCommentFunction5DDE105E",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/POST/comments/*/like"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..comments.{commentId}.like"
+   }
+  },
+  "MicroBloggingApicommentscommentIdlikePOST98DBA90A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "LikeCommentFunction5DDE105E",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApicommentscommentIdlikeE3F77B37"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/Resource"
+   }
+  },
+  "MicroBloggingApicommentscommentIdDELETEApiPermissionAppStackMicroBloggingApiFF188F7CDELETEcommentscommentId5FCBC7C7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "DeleteCommentFunctionFC7A50A9",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/",
+       {
+        "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+       },
+       "/DELETE/comments/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/ApiPermission.AppStackMicroBloggingApiFF188F7C.DELETE..comments.{commentId}"
+   }
+  },
+  "MicroBloggingApicommentscommentIdDELETEApiPermissionTestAppStackMicroBloggingApiFF188F7CDELETEcommentscommentIdB059D38E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "DeleteCommentFunctionFC7A50A9",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:eu-west-1:016584147467:",
+       {
+        "Ref": "MicroBloggingApi546F5920"
+       },
+       "/test-invoke-stage/DELETE/comments/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.DELETE..comments.{commentId}"
+   }
+  },
+  "MicroBloggingApicommentscommentIdDELETE2EC5352C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:eu-west-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "DeleteCommentFunctionFC7A50A9",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "MicroBloggingApicommentscommentIdC7354215"
+    },
+    "RestApiId": {
+     "Ref": "MicroBloggingApi546F5920"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/Resource"
+   }
+  },
+  "RegisterFunctionServiceRoleDB8F6C89": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/RegisterFunction/ServiceRole/Resource"
+   }
+  },
+  "RegisterFunctionServiceRoleDefaultPolicyC4352E3C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "cognito-idp:AdminCreateUser",
+        "cognito-idp:AdminSetUserPassword"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "UserPool6BA7E5F2",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "RegisterFunctionServiceRoleDefaultPolicyC4352E3C",
+    "Roles": [
+     {
+      "Ref": "RegisterFunctionServiceRoleDB8F6C89"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/RegisterFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "RegisterFunction735506DF": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3Bucket5B761F55"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3VersionKey2762FF21"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3VersionKey2762FF21"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USER_POOL_ID": {
+       "Ref": "UserPool6BA7E5F2"
+      },
+      "USER_POOL_CLIENT_ID": {
+       "Ref": "UserPoolUserPoolClient40176907"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "register.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "RegisterFunctionServiceRoleDB8F6C89",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "RegisterFunctionServiceRoleDefaultPolicyC4352E3C",
+    "RegisterFunctionServiceRoleDB8F6C89"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/RegisterFunction/Resource",
+    "aws:asset:path": "asset.3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "LoginFunctionServiceRole74B42ABA": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LoginFunction/ServiceRole/Resource"
+   }
+  },
+  "LoginFunctionServiceRoleDefaultPolicy2FE1C77C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "cognito-idp:AdminInitiateAuth",
+        "cognito-idp:GetUser"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "UserPool6BA7E5F2",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LoginFunctionServiceRoleDefaultPolicy2FE1C77C",
+    "Roles": [
+     {
+      "Ref": "LoginFunctionServiceRole74B42ABA"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LoginFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LoginFunction66F090C6": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3Bucket906A9FED"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3VersionKey58BB027F"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3VersionKey58BB027F"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USER_POOL_ID": {
+       "Ref": "UserPool6BA7E5F2"
+      },
+      "USER_POOL_CLIENT_ID": {
+       "Ref": "UserPoolUserPoolClient40176907"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "login.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "LoginFunctionServiceRole74B42ABA",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "LoginFunctionServiceRoleDefaultPolicy2FE1C77C",
+    "LoginFunctionServiceRole74B42ABA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LoginFunction/Resource",
+    "aws:asset:path": "asset.386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetProfileFunctionServiceRole6BDF10E2": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetProfileFunction/ServiceRole/Resource"
+   }
+  },
+  "GetProfileFunctionServiceRoleDefaultPolicyE093D831": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetProfileFunctionServiceRoleDefaultPolicyE093D831",
+    "Roles": [
+     {
+      "Ref": "GetProfileFunctionServiceRole6BDF10E2"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetProfileFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetProfileFunction8A105C24": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3Bucket3F334DD0"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3VersionKey60483FC1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3VersionKey60483FC1"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "getProfile.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetProfileFunctionServiceRole6BDF10E2",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetProfileFunctionServiceRoleDefaultPolicyE093D831",
+    "GetProfileFunctionServiceRole6BDF10E2"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetProfileFunction/Resource",
+    "aws:asset:path": "asset.da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "UpdateProfileFunctionServiceRole8B8F925E": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UpdateProfileFunction/ServiceRole/Resource"
+   }
+  },
+  "UpdateProfileFunctionServiceRoleDefaultPolicy7EA15D9A": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "UpdateProfileFunctionServiceRoleDefaultPolicy7EA15D9A",
+    "Roles": [
+     {
+      "Ref": "UpdateProfileFunctionServiceRole8B8F925E"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UpdateProfileFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "UpdateProfileFunction2A160882": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3Bucket20572BAB"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3VersionKey760A28EE"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3VersionKey760A28EE"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "updateProfile.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "UpdateProfileFunctionServiceRole8B8F925E",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "UpdateProfileFunctionServiceRoleDefaultPolicy7EA15D9A",
+    "UpdateProfileFunctionServiceRole8B8F925E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UpdateProfileFunction/Resource",
+    "aws:asset:path": "asset.f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "FollowUserFunctionServiceRole01DFDF62": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/FollowUserFunction/ServiceRole/Resource"
+   }
+  },
+  "FollowUserFunctionServiceRoleDefaultPolicy4860485C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FollowsTable7B81FE10",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FollowsTable7B81FE10",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "FollowUserFunctionServiceRoleDefaultPolicy4860485C",
+    "Roles": [
+     {
+      "Ref": "FollowUserFunctionServiceRole01DFDF62"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/FollowUserFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "FollowUserFunctionD86228D7": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3Bucket6A7EC6C7"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3VersionKey1A846B3A"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3VersionKey1A846B3A"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      },
+      "FOLLOWS_TABLE": {
+       "Ref": "FollowsTable7B81FE10"
+      }
+     }
+    },
+    "Handler": "followUser.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "FollowUserFunctionServiceRole01DFDF62",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "FollowUserFunctionServiceRoleDefaultPolicy4860485C",
+    "FollowUserFunctionServiceRole01DFDF62"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/FollowUserFunction/Resource",
+    "aws:asset:path": "asset.cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "UnfollowUserFunctionServiceRole11B22463": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UnfollowUserFunction/ServiceRole/Resource"
+   }
+  },
+  "UnfollowUserFunctionServiceRoleDefaultPolicy15962B9C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FollowsTable7B81FE10",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FollowsTable7B81FE10",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "UnfollowUserFunctionServiceRoleDefaultPolicy15962B9C",
+    "Roles": [
+     {
+      "Ref": "UnfollowUserFunctionServiceRole11B22463"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UnfollowUserFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "UnfollowUserFunction2E9DAACA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3BucketD54B8641"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3VersionKeyC7FB9C4F"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3VersionKeyC7FB9C4F"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      },
+      "FOLLOWS_TABLE": {
+       "Ref": "FollowsTable7B81FE10"
+      }
+     }
+    },
+    "Handler": "unfollowUser.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "UnfollowUserFunctionServiceRole11B22463",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "UnfollowUserFunctionServiceRoleDefaultPolicy15962B9C",
+    "UnfollowUserFunctionServiceRole11B22463"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/UnfollowUserFunction/Resource",
+    "aws:asset:path": "asset.831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CheckFollowingFunctionServiceRoleFE87E5F5": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CheckFollowingFunction/ServiceRole/Resource"
+   }
+  },
+  "CheckFollowingFunctionServiceRoleDefaultPolicy2F72D059": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FollowsTable7B81FE10",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FollowsTable7B81FE10",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CheckFollowingFunctionServiceRoleDefaultPolicy2F72D059",
+    "Roles": [
+     {
+      "Ref": "CheckFollowingFunctionServiceRoleFE87E5F5"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CheckFollowingFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CheckFollowingFunctionF22CC9B0": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3Bucket39DD187E"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3VersionKeyD096789F"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3VersionKeyD096789F"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "FOLLOWS_TABLE": {
+       "Ref": "FollowsTable7B81FE10"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "checkFollowing.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CheckFollowingFunctionServiceRoleFE87E5F5",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "CheckFollowingFunctionServiceRoleDefaultPolicy2F72D059",
+    "CheckFollowingFunctionServiceRoleFE87E5F5"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CheckFollowingFunction/Resource",
+    "aws:asset:path": "asset.6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CreatePostFunctionServiceRoleCAC21E42": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreatePostFunction/ServiceRole/Resource"
+   }
+  },
+  "CreatePostFunctionServiceRoleDefaultPolicyD597A210": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CreatePostFunctionServiceRoleDefaultPolicyD597A210",
+    "Roles": [
+     {
+      "Ref": "CreatePostFunctionServiceRoleCAC21E42"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreatePostFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CreatePostFunction56510812": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3Bucket9058770A"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3VersionKey1AE8FB37"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3VersionKey1AE8FB37"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "POSTS_TABLE": {
+       "Ref": "PostsTableC82B36F0"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "createPost.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CreatePostFunctionServiceRoleCAC21E42",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "CreatePostFunctionServiceRoleDefaultPolicyD597A210",
+    "CreatePostFunctionServiceRoleCAC21E42"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreatePostFunction/Resource",
+    "aws:asset:path": "asset.0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetPostsFunctionServiceRole60206441": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetPostsFunction/ServiceRole/Resource"
+   }
+  },
+  "GetPostsFunctionServiceRoleDefaultPolicyB5361734": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetPostsFunctionServiceRoleDefaultPolicyB5361734",
+    "Roles": [
+     {
+      "Ref": "GetPostsFunctionServiceRole60206441"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetPostsFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetPostsFunctionC3346FC5": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3BucketF56CE4A4"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3VersionKey1B2F29B6"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3VersionKey1B2F29B6"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "POSTS_TABLE": {
+       "Ref": "PostsTableC82B36F0"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "getPosts.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetPostsFunctionServiceRole60206441",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetPostsFunctionServiceRoleDefaultPolicyB5361734",
+    "GetPostsFunctionServiceRole60206441"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetPostsFunction/Resource",
+    "aws:asset:path": "asset.b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "LikePostFunctionServiceRole7F80FB55": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikePostFunction/ServiceRole/Resource"
+   }
+  },
+  "LikePostFunctionServiceRoleDefaultPolicyA045F05E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "LikesTable9511B0A4",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "LikesTable9511B0A4",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LikePostFunctionServiceRoleDefaultPolicyA045F05E",
+    "Roles": [
+     {
+      "Ref": "LikePostFunctionServiceRole7F80FB55"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikePostFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LikePostFunctionEAEFAE85": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3Bucket6AC4FE3A"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3VersionKey161D24CE"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3VersionKey161D24CE"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "POSTS_TABLE": {
+       "Ref": "PostsTableC82B36F0"
+      },
+      "LIKES_TABLE": {
+       "Ref": "LikesTable9511B0A4"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "likePost.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "LikePostFunctionServiceRole7F80FB55",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "LikePostFunctionServiceRoleDefaultPolicyA045F05E",
+    "LikePostFunctionServiceRole7F80FB55"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikePostFunction/Resource",
+    "aws:asset:path": "asset.b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CreateCommentFunctionServiceRoleFF3E614F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreateCommentFunction/ServiceRole/Resource"
+   }
+  },
+  "CreateCommentFunctionServiceRoleDefaultPolicyABFC176C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CommentsTableBBDBF0A8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentsTableBBDBF0A8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CreateCommentFunctionServiceRoleDefaultPolicyABFC176C",
+    "Roles": [
+     {
+      "Ref": "CreateCommentFunctionServiceRoleFF3E614F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreateCommentFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CreateCommentFunction2CCB21BA": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3BucketB29DAB98"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3VersionKeyEC0A9872"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3VersionKeyEC0A9872"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "COMMENTS_TABLE": {
+       "Ref": "CommentsTableBBDBF0A8"
+      },
+      "POSTS_TABLE": {
+       "Ref": "PostsTableC82B36F0"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "createComment.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CreateCommentFunctionServiceRoleFF3E614F",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "CreateCommentFunctionServiceRoleDefaultPolicyABFC176C",
+    "CreateCommentFunctionServiceRoleFF3E614F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CreateCommentFunction/Resource",
+    "aws:asset:path": "asset.3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetCommentsFunctionServiceRole3B8AD617": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetCommentsFunction/ServiceRole/Resource"
+   }
+  },
+  "GetCommentsFunctionServiceRoleDefaultPolicy86823EBD": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CommentsTableBBDBF0A8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentsTableBBDBF0A8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetCommentsFunctionServiceRoleDefaultPolicy86823EBD",
+    "Roles": [
+     {
+      "Ref": "GetCommentsFunctionServiceRole3B8AD617"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetCommentsFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetCommentsFunction51A1C6FC": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3Bucket4FAA16AF"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3VersionKeyC8E7D7E5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3VersionKeyC8E7D7E5"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "COMMENTS_TABLE": {
+       "Ref": "CommentsTableBBDBF0A8"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "getComments.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetCommentsFunctionServiceRole3B8AD617",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetCommentsFunctionServiceRoleDefaultPolicy86823EBD",
+    "GetCommentsFunctionServiceRole3B8AD617"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/GetCommentsFunction/Resource",
+    "aws:asset:path": "asset.7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "LikeCommentFunctionServiceRole6414DCBD": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikeCommentFunction/ServiceRole/Resource"
+   }
+  },
+  "LikeCommentFunctionServiceRoleDefaultPolicyEFE11C2F": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CommentLikesTable90A78C91",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "CommentsTableBBDBF0A8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentLikesTable90A78C91",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentsTableBBDBF0A8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LikeCommentFunctionServiceRoleDefaultPolicyEFE11C2F",
+    "Roles": [
+     {
+      "Ref": "LikeCommentFunctionServiceRole6414DCBD"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikeCommentFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LikeCommentFunction5DDE105E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3Bucket1BC4B57E"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3VersionKey227D6648"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3VersionKey227D6648"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "COMMENTS_TABLE": {
+       "Ref": "CommentsTableBBDBF0A8"
+      },
+      "COMMENT_LIKES_TABLE": {
+       "Ref": "CommentLikesTable90A78C91"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "likeComment.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "LikeCommentFunctionServiceRole6414DCBD",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "LikeCommentFunctionServiceRoleDefaultPolicyEFE11C2F",
+    "LikeCommentFunctionServiceRole6414DCBD"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/LikeCommentFunction/Resource",
+    "aws:asset:path": "asset.36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "DeleteCommentFunctionServiceRole00ED93D1": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/DeleteCommentFunction/ServiceRole/Resource"
+   }
+  },
+  "DeleteCommentFunctionServiceRoleDefaultPolicy7CEF2603": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CommentLikesTable90A78C91",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "CommentsTableBBDBF0A8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "PostsTableC82B36F0",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentLikesTable90A78C91",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "CommentsTableBBDBF0A8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "PostsTableC82B36F0",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "DeleteCommentFunctionServiceRoleDefaultPolicy7CEF2603",
+    "Roles": [
+     {
+      "Ref": "DeleteCommentFunctionServiceRole00ED93D1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/DeleteCommentFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "DeleteCommentFunctionFC7A50A9": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3BucketF02B2FA5"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3VersionKey0CA0805D"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3VersionKey0CA0805D"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "COMMENTS_TABLE": {
+       "Ref": "CommentsTableBBDBF0A8"
+      },
+      "COMMENT_LIKES_TABLE": {
+       "Ref": "CommentLikesTable90A78C91"
+      },
+      "POSTS_TABLE": {
+       "Ref": "PostsTableC82B36F0"
+      },
+      "USERS_TABLE": {
+       "Ref": "UsersTable9725E9C8"
+      }
+     }
+    },
+    "Handler": "deleteComment.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "DeleteCommentFunctionServiceRole00ED93D1",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "DeleteCommentFunctionServiceRoleDefaultPolicy7CEF2603",
+    "DeleteCommentFunctionServiceRole00ED93D1"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/DeleteCommentFunction/Resource",
+    "aws:asset:path": "asset.39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "WebsiteBucket75C24D94": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/WebsiteBucket/Resource"
+   }
+  },
+  "WebsiteBucketPolicyE10E3262": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "WebsiteBucket75C24D94"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "WebsiteBucket75C24D94",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "WebsiteBucket75C24D94",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "CanonicalUser": {
+         "Fn::GetAtt": [
+          "OriginAccessIdentityDF1E3CAC",
+          "S3CanonicalUserId"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "WebsiteBucket75C24D94",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "WebsiteBucket75C24D94",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": {
+        "CanonicalUser": {
+         "Fn::GetAtt": [
+          "OriginAccessIdentityDF1E3CAC",
+          "S3CanonicalUserId"
+         ]
+        }
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "WebsiteBucket75C24D94",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/WebsiteBucket/Policy/Resource"
+   }
+  },
+  "WebsiteBucketAutoDeleteObjectsCustomResource8750E461": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "WebsiteBucket75C24D94"
+    }
+   },
+   "DependsOn": [
+    "WebsiteBucketPolicyE10E3262"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "AppStack/WebsiteBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Ref": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3BucketD6987400"
+     },
+     "S3Key": {
+      "Fn::Join": [
+       "",
+       [
+        {
+         "Fn::Select": [
+          0,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3VersionKey362E601F"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "Fn::Select": [
+          1,
+          {
+           "Fn::Split": [
+            "||",
+            {
+             "Ref": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3VersionKey362E601F"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      ]
+     }
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "WebsiteBucket75C24D94"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "AppStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "OriginAccessIdentityDF1E3CAC": {
+   "Type": "AWS::CloudFront::CloudFrontOriginAccessIdentity",
+   "Properties": {
+    "CloudFrontOriginAccessIdentityConfig": {
+     "Comment": "Allow CloudFront to access the S3 bucket"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/OriginAccessIdentity/Resource"
+   }
+  },
+  "Distribution830FAC52": {
+   "Type": "AWS::CloudFront::Distribution",
+   "Properties": {
+    "DistributionConfig": {
+     "CustomErrorResponses": [
+      {
+       "ErrorCachingMinTTL": 0,
+       "ErrorCode": 403,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      },
+      {
+       "ErrorCachingMinTTL": 0,
+       "ErrorCode": 404,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      }
+     ],
+     "DefaultCacheBehavior": {
+      "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+      "Compress": true,
+      "TargetOriginId": "AppStackDistributionOrigin1FA502580",
+      "ViewerProtocolPolicy": "redirect-to-https"
+     },
+     "DefaultRootObject": "index.html",
+     "Enabled": true,
+     "HttpVersion": "http2",
+     "IPV6Enabled": true,
+     "Origins": [
+      {
+       "DomainName": {
+        "Fn::GetAtt": [
+         "WebsiteBucket75C24D94",
+         "RegionalDomainName"
+        ]
+       },
+       "Id": "AppStackDistributionOrigin1FA502580",
+       "S3OriginConfig": {
+        "OriginAccessIdentity": {
+         "Fn::Join": [
+          "",
+          [
+           "origin-access-identity/cloudfront/",
+           {
+            "Ref": "OriginAccessIdentityDF1E3CAC"
+           }
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/Distribution/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22R3U7DMAyFn4X7LEDHC4wiJC4Q0wbXKE28YtYkU+xsqqK8O0p/oCCu/J342HGcSlbVWt5cqQuttDmuOmxk2rPSR6Eu9J60bx2yl+mNIGy970R9cN88Q90hOF6mfk6eDDhG7ufipd75DjbMSn9YcJwFKitTOSzGIW59h7ovcqQsTO+U9aaR6VU1o3OALNQJW8VwUb1MOyDenHDoM+EDnDrf22mshdqzaoc+I+yAfAwa7hWBeAb+8KYkJ5qzU+eBs+iUbYySqcwJwSIReiceo9NcoD64mbOg9bsiAia5KUHQWqb7qI/Aw40jlpKJxvCziKXOQnc+mkPwjmV6Cdii22gNRPOaS0VdPI/F86/jAYkDNnEedalz/vXil8inyGIYvGwLXTv8jQrKAkMQdST29r8l/Ultgz+jgVDenIXzBuQnXZ+rSt7eyZurT0JchegYLcjdGL8AEtp6E6wCAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "AppStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "MicroBloggingApiEndpoint2C3F2ADE": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "MicroBloggingApi546F5920"
+      },
+      ".execute-api.eu-west-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ViteApiUrl": {
+   "Description": "API Gateway endpoint URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "MicroBloggingApi546F5920"
+      },
+      ".execute-api.eu-west-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ViteUserPoolId": {
+   "Description": "Cognito User Pool ID",
+   "Value": {
+    "Ref": "UserPool6BA7E5F2"
+   }
+  },
+  "ViteUserPoolClientId": {
+   "Description": "Cognito User Pool Client ID",
+   "Value": {
+    "Ref": "UserPoolUserPoolClient40176907"
+   }
+  },
+  "ViteIdentityPoolId": {
+   "Description": "Cognito Identity Pool ID",
+   "Value": {
+    "Ref": "IdentityPool"
+   }
+  }
+ },
+ "Parameters": {
+  "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3Bucket5B761F55": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8\""
+  },
+  "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3VersionKey2762FF21": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8\""
+  },
+  "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8ArtifactHash733D1B66": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8\""
+  },
+  "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3Bucket906A9FED": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5\""
+  },
+  "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3VersionKey58BB027F": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5\""
+  },
+  "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5ArtifactHashB03A05D4": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5\""
+  },
+  "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3Bucket3F334DD0": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614\""
+  },
+  "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3VersionKey60483FC1": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614\""
+  },
+  "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614ArtifactHashDD06C0C6": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614\""
+  },
+  "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3Bucket20572BAB": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc\""
+  },
+  "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3VersionKey760A28EE": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc\""
+  },
+  "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcArtifactHash0598EAE3": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc\""
+  },
+  "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3Bucket6A7EC6C7": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467\""
+  },
+  "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3VersionKey1A846B3A": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467\""
+  },
+  "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467ArtifactHash64280DEC": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467\""
+  },
+  "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3BucketD54B8641": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c\""
+  },
+  "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3VersionKeyC7FB9C4F": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c\""
+  },
+  "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cArtifactHash601991E4": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c\""
+  },
+  "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3Bucket39DD187E": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999\""
+  },
+  "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3VersionKeyD096789F": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999\""
+  },
+  "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999ArtifactHashC714221F": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999\""
+  },
+  "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3Bucket9058770A": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576\""
+  },
+  "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3VersionKey1AE8FB37": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576\""
+  },
+  "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576ArtifactHash41C63059": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576\""
+  },
+  "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3BucketF56CE4A4": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948\""
+  },
+  "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3VersionKey1B2F29B6": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948\""
+  },
+  "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948ArtifactHash014CD236": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948\""
+  },
+  "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3Bucket6AC4FE3A": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09\""
+  },
+  "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3VersionKey161D24CE": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09\""
+  },
+  "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09ArtifactHash05E99812": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09\""
+  },
+  "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3BucketB29DAB98": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c\""
+  },
+  "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3VersionKeyEC0A9872": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c\""
+  },
+  "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cArtifactHashFF74CBD3": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c\""
+  },
+  "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3Bucket4FAA16AF": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8\""
+  },
+  "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3VersionKeyC8E7D7E5": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8\""
+  },
+  "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8ArtifactHash62FA2853": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8\""
+  },
+  "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3Bucket1BC4B57E": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f\""
+  },
+  "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3VersionKey227D6648": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f\""
+  },
+  "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fArtifactHash0D26FF6D": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f\""
+  },
+  "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3BucketF02B2FA5": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758\""
+  },
+  "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3VersionKey0CA0805D": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758\""
+  },
+  "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758ArtifactHash19CBA604": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758\""
+  },
+  "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3BucketD6987400": {
+   "Type": "String",
+   "Description": "S3 bucket for asset \"faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6\""
+  },
+  "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3VersionKey362E601F": {
+   "Type": "String",
+   "Description": "S3 key for asset version \"faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6\""
+  },
+  "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6ArtifactHashDC3F158A": {
+   "Type": "String",
+   "Description": "Artifact hash for asset \"faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6\""
+  }
+ }
+}

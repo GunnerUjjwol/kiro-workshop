@@ -1,0 +1,1811 @@
+{
+  "version": "48.0.0",
+  "artifacts": {
+    "AppStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://016584147467/eu-west-1",
+      "properties": {
+        "templateFile": "AppStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false
+      },
+      "metadata": {
+        "/AppStack": [
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8.zip",
+              "id": "3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8",
+              "packaging": "file",
+              "sourceHash": "3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8",
+              "s3BucketParameter": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3Bucket5B761F55",
+              "s3KeyParameter": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3VersionKey2762FF21",
+              "artifactHashParameter": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8ArtifactHash733D1B66"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5.zip",
+              "id": "386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5",
+              "packaging": "file",
+              "sourceHash": "386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5",
+              "s3BucketParameter": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3Bucket906A9FED",
+              "s3KeyParameter": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3VersionKey58BB027F",
+              "artifactHashParameter": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5ArtifactHashB03A05D4"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614.zip",
+              "id": "da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614",
+              "packaging": "file",
+              "sourceHash": "da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614",
+              "s3BucketParameter": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3Bucket3F334DD0",
+              "s3KeyParameter": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3VersionKey60483FC1",
+              "artifactHashParameter": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614ArtifactHashDD06C0C6"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc.zip",
+              "id": "f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc",
+              "packaging": "file",
+              "sourceHash": "f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc",
+              "s3BucketParameter": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3Bucket20572BAB",
+              "s3KeyParameter": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3VersionKey760A28EE",
+              "artifactHashParameter": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcArtifactHash0598EAE3"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467.zip",
+              "id": "cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467",
+              "packaging": "file",
+              "sourceHash": "cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467",
+              "s3BucketParameter": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3Bucket6A7EC6C7",
+              "s3KeyParameter": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3VersionKey1A846B3A",
+              "artifactHashParameter": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467ArtifactHash64280DEC"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c.zip",
+              "id": "831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c",
+              "packaging": "file",
+              "sourceHash": "831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c",
+              "s3BucketParameter": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3BucketD54B8641",
+              "s3KeyParameter": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3VersionKeyC7FB9C4F",
+              "artifactHashParameter": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cArtifactHash601991E4"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999.zip",
+              "id": "6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999",
+              "packaging": "file",
+              "sourceHash": "6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999",
+              "s3BucketParameter": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3Bucket39DD187E",
+              "s3KeyParameter": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3VersionKeyD096789F",
+              "artifactHashParameter": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999ArtifactHashC714221F"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576.zip",
+              "id": "0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576",
+              "packaging": "file",
+              "sourceHash": "0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576",
+              "s3BucketParameter": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3Bucket9058770A",
+              "s3KeyParameter": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3VersionKey1AE8FB37",
+              "artifactHashParameter": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576ArtifactHash41C63059"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948.zip",
+              "id": "b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948",
+              "packaging": "file",
+              "sourceHash": "b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948",
+              "s3BucketParameter": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3BucketF56CE4A4",
+              "s3KeyParameter": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3VersionKey1B2F29B6",
+              "artifactHashParameter": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948ArtifactHash014CD236"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09.zip",
+              "id": "b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09",
+              "packaging": "file",
+              "sourceHash": "b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09",
+              "s3BucketParameter": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3Bucket6AC4FE3A",
+              "s3KeyParameter": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3VersionKey161D24CE",
+              "artifactHashParameter": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09ArtifactHash05E99812"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c.zip",
+              "id": "3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c",
+              "packaging": "file",
+              "sourceHash": "3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c",
+              "s3BucketParameter": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3BucketB29DAB98",
+              "s3KeyParameter": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3VersionKeyEC0A9872",
+              "artifactHashParameter": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cArtifactHashFF74CBD3"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8.zip",
+              "id": "7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8",
+              "packaging": "file",
+              "sourceHash": "7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8",
+              "s3BucketParameter": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3Bucket4FAA16AF",
+              "s3KeyParameter": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3VersionKeyC8E7D7E5",
+              "artifactHashParameter": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8ArtifactHash62FA2853"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f.zip",
+              "id": "36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f",
+              "packaging": "file",
+              "sourceHash": "36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f",
+              "s3BucketParameter": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3Bucket1BC4B57E",
+              "s3KeyParameter": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3VersionKey227D6648",
+              "artifactHashParameter": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fArtifactHash0D26FF6D"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758.zip",
+              "id": "39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758",
+              "packaging": "file",
+              "sourceHash": "39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758",
+              "s3BucketParameter": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3BucketF02B2FA5",
+              "s3KeyParameter": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3VersionKey0CA0805D",
+              "artifactHashParameter": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758ArtifactHash19CBA604"
+            }
+          },
+          {
+            "type": "aws:cdk:asset",
+            "data": {
+              "path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+              "id": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+              "packaging": "zip",
+              "sourceHash": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+              "s3BucketParameter": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3BucketD6987400",
+              "s3KeyParameter": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3VersionKey362E601F",
+              "artifactHashParameter": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6ArtifactHashDC3F158A"
+            }
+          }
+        ],
+        "/AppStack/UserPool/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserPool6BA7E5F2"
+          }
+        ],
+        "/AppStack/UserPool/UserPoolClient/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserPoolUserPoolClient40176907"
+          }
+        ],
+        "/AppStack/IdentityPool": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IdentityPool"
+          }
+        ],
+        "/AppStack/AuthenticatedRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthenticatedRole86104F1A"
+          }
+        ],
+        "/AppStack/AuthenticatedRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthenticatedRoleDefaultPolicy8B1AC271"
+          }
+        ],
+        "/AppStack/IdentityPoolRoleAttachment": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IdentityPoolRoleAttachment"
+          }
+        ],
+        "/AppStack/UsersTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTable9725E9C8"
+          }
+        ],
+        "/AppStack/PostsTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PostsTableC82B36F0"
+          }
+        ],
+        "/AppStack/LikesTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikesTable9511B0A4"
+          }
+        ],
+        "/AppStack/CommentsTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CommentsTableBBDBF0A8"
+          }
+        ],
+        "/AppStack/CommentLikesTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CommentLikesTable90A78C91"
+          }
+        ],
+        "/AppStack/FollowsTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FollowsTable7B81FE10"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApi546F5920"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiDeployment27CB88BD4c00ab26c23b30c9f20af2a42d5130aa"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/DeploymentStage.prod/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiDeploymentStageprod11C6ED1B"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiEndpoint2C3F2ADE"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiOPTIONSF16EB433"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauth7DA4919B"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthOPTIONSED4EE510"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/register/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthregister00A388B6"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/register/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthregisterOPTIONS48A92167"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/register/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..auth.register": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthregisterPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTauthregister63C46AD3"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/register/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..auth.register": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthregisterPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTauthregisterCA89171D"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/register/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthregisterPOSTE2D65165"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/login/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthlogin03AE2AD5"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/login/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthloginOPTIONS763D3E04"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/login/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthloginPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTauthlogin7EB09FFF"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/login/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthloginPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTauthloginDD0CFA31"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/auth/login/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiauthloginPOSTCDA48F2E"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusers3CE2D77C"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersOPTIONSA7C3BCC8"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdB9F056B8"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdOPTIONS1448F2EA"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserId00506138"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdB2FF6BFC"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdGET9363FA02"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/PUT/ApiPermission.AppStackMicroBloggingApiFF188F7C.PUT..users.{userId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdPUTApiPermissionAppStackMicroBloggingApiFF188F7CPUTusersuserIdAE1A950F"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/PUT/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.PUT..users.{userId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdPUTApiPermissionTestAppStackMicroBloggingApiFF188F7CPUTusersuserIdF7A2B83F"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdPUT79E0E987"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/follow/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowD3795219"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/follow/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowOPTIONS1B379C3F"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.follow": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTusersuserIdfollow4B00D2E7"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.follow": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTusersuserIdfollowCFA7F8B1"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/follow/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowPOST486D9291"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdunfollow239278BF"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdunfollowOPTIONS94D3CC51"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.unfollow": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdunfollowPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTusersuserIdunfollow4AC8C99E"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..users.{userId}.unfollow": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdunfollowPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTusersuserIdunfollow3DA99CED"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/unfollow/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdunfollowPOST69DF75D5"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/following/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowing66D5A05C"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/following/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowingOPTIONS66639B38"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.following": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowingGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserIdfollowing3417991E"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.following": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowingGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdfollowing0E333FE0"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/following/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdfollowingGET8C462158"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/posts/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdpostsCDDBF408"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/posts/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdpostsOPTIONS7C49AE29"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdpostsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETusersuserIdposts6B167E69"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..users.{userId}.posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdpostsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETusersuserIdposts095F5B64"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/users/{userId}/posts/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiusersuserIdpostsGET3A540F13"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApiposts418AB04A"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsOPTIONSB5C7B1C6"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETpostsD74A7E6B"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETpostsCCA51859"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsGET699A8DF9"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTposts00A41A19"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostsBDA328FB"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostsPOST84CA9959"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdD02F4D19"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdOPTIONS770E35A5"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/like/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdlike0F38E546"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/like/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdlikeOPTIONS3DE3BEBD"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.like": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdlikePOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTpostspostIdlike95CEABD6"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.like": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdlikePOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostspostIdlike4AF45867"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/like/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdlikePOST3BD0C04C"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsB67C4396"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsOPTIONSA7BEED49"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.comments": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsPOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTpostspostIdcomments705AE901"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..posts.{postId}.comments": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsPOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTpostspostIdcomments8CE0C606"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsPOSTC45A7DB8"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/ApiPermission.AppStackMicroBloggingApiFF188F7C.GET..posts.{postId}.comments": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsGETApiPermissionAppStackMicroBloggingApiFF188F7CGETpostspostIdcomments916D36D9"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.GET..posts.{postId}.comments": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsGETApiPermissionTestAppStackMicroBloggingApiFF188F7CGETpostspostIdcommentsE4919ADF"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/posts/{postId}/comments/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApipostspostIdcommentsGET6F31F572"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentsD9D218E6"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentsOPTIONS7E6BBEDA"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdC7354215"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdOPTIONSDB560A4C"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/like/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdlikeE3F77B37"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/like/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdlikeOPTIONS04F8057C"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/ApiPermission.AppStackMicroBloggingApiFF188F7C.POST..comments.{commentId}.like": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdlikePOSTApiPermissionAppStackMicroBloggingApiFF188F7CPOSTcommentscommentIdlike17206790"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.POST..comments.{commentId}.like": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdlikePOSTApiPermissionTestAppStackMicroBloggingApiFF188F7CPOSTcommentscommentIdlike35719EEF"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/like/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdlikePOST98DBA90A"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/ApiPermission.AppStackMicroBloggingApiFF188F7C.DELETE..comments.{commentId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdDELETEApiPermissionAppStackMicroBloggingApiFF188F7CDELETEcommentscommentId5FCBC7C7"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/ApiPermission.Test.AppStackMicroBloggingApiFF188F7C.DELETE..comments.{commentId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdDELETEApiPermissionTestAppStackMicroBloggingApiFF188F7CDELETEcommentscommentIdB059D38E"
+          }
+        ],
+        "/AppStack/MicroBloggingApi/Default/comments/{commentId}/DELETE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MicroBloggingApicommentscommentIdDELETE2EC5352C"
+          }
+        ],
+        "/AppStack/RegisterFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RegisterFunctionServiceRoleDB8F6C89"
+          }
+        ],
+        "/AppStack/RegisterFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RegisterFunctionServiceRoleDefaultPolicyC4352E3C"
+          }
+        ],
+        "/AppStack/RegisterFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RegisterFunction735506DF"
+          }
+        ],
+        "/AppStack/AssetParameters/3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3Bucket5B761F55"
+          }
+        ],
+        "/AppStack/AssetParameters/3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8S3VersionKey2762FF21"
+          }
+        ],
+        "/AppStack/AssetParameters/3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3c637c4ac768141dcace0bfeffc6d07c1e37676bef0f803cd190a501ffe394a8ArtifactHash733D1B66"
+          }
+        ],
+        "/AppStack/AssetParameters/386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3Bucket906A9FED"
+          }
+        ],
+        "/AppStack/AssetParameters/386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5S3VersionKey58BB027F"
+          }
+        ],
+        "/AppStack/AssetParameters/386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters386f0a6feed77b8fe05d4597a20e50213fb14efc290b6f4779fd654751a9b2c5ArtifactHashB03A05D4"
+          }
+        ],
+        "/AppStack/AssetParameters/da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3Bucket3F334DD0"
+          }
+        ],
+        "/AppStack/AssetParameters/da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614S3VersionKey60483FC1"
+          }
+        ],
+        "/AppStack/AssetParameters/da13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersda13eae625730771372f6b4a35d9f4f738e60fbaa8bf44ce6b0a5e3a721ef614ArtifactHashDD06C0C6"
+          }
+        ],
+        "/AppStack/AssetParameters/f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3Bucket20572BAB"
+          }
+        ],
+        "/AppStack/AssetParameters/f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcS3VersionKey760A28EE"
+          }
+        ],
+        "/AppStack/AssetParameters/f841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bc/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersf841b967493c7d255da8406ae115d97d0fd8676249c9d4ed8f1b89d6f693a3bcArtifactHash0598EAE3"
+          }
+        ],
+        "/AppStack/AssetParameters/cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3Bucket6A7EC6C7"
+          }
+        ],
+        "/AppStack/AssetParameters/cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467S3VersionKey1A846B3A"
+          }
+        ],
+        "/AppStack/AssetParameters/cb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameterscb3a577d9d7886afd7cd393f36f06097f8ec69cb88295412939101d4d1df0467ArtifactHash64280DEC"
+          }
+        ],
+        "/AppStack/AssetParameters/831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3BucketD54B8641"
+          }
+        ],
+        "/AppStack/AssetParameters/831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cS3VersionKeyC7FB9C4F"
+          }
+        ],
+        "/AppStack/AssetParameters/831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802c/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters831f09993754d252ee15cb275e82335d2b0a0cef857486e15b53e696e52f802cArtifactHash601991E4"
+          }
+        ],
+        "/AppStack/AssetParameters/6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3Bucket39DD187E"
+          }
+        ],
+        "/AppStack/AssetParameters/6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999S3VersionKeyD096789F"
+          }
+        ],
+        "/AppStack/AssetParameters/6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters6b7cd1319c26df2a96b01f787e50e3a1e2f1627871618003fb58b810d57bf999ArtifactHashC714221F"
+          }
+        ],
+        "/AppStack/AssetParameters/0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3Bucket9058770A"
+          }
+        ],
+        "/AppStack/AssetParameters/0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576S3VersionKey1AE8FB37"
+          }
+        ],
+        "/AppStack/AssetParameters/0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters0dc7c506fb626f4e9e23b06577224a63db43cc79acb29ecbe41c7df7eb7ce576ArtifactHash41C63059"
+          }
+        ],
+        "/AppStack/AssetParameters/b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3BucketF56CE4A4"
+          }
+        ],
+        "/AppStack/AssetParameters/b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948S3VersionKey1B2F29B6"
+          }
+        ],
+        "/AppStack/AssetParameters/b7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb7dbec822bd6e6ce004b182e426fea226328c4fce71986c7dc8879af4633b948ArtifactHash014CD236"
+          }
+        ],
+        "/AppStack/AssetParameters/b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3Bucket6AC4FE3A"
+          }
+        ],
+        "/AppStack/AssetParameters/b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09S3VersionKey161D24CE"
+          }
+        ],
+        "/AppStack/AssetParameters/b9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersb9405515f3088774ec3185f19c802e34eb27b7979a81e4c5f8e6f4ef99a63e09ArtifactHash05E99812"
+          }
+        ],
+        "/AppStack/AssetParameters/3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3BucketB29DAB98"
+          }
+        ],
+        "/AppStack/AssetParameters/3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cS3VersionKeyEC0A9872"
+          }
+        ],
+        "/AppStack/AssetParameters/3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044c/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters3cb7e56bc2658e8e93ac647e9b28597651f636941c61daceeb1c9aa58b4c044cArtifactHashFF74CBD3"
+          }
+        ],
+        "/AppStack/AssetParameters/7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3Bucket4FAA16AF"
+          }
+        ],
+        "/AppStack/AssetParameters/7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8S3VersionKeyC8E7D7E5"
+          }
+        ],
+        "/AppStack/AssetParameters/7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters7efb5bece55a5bac3c02661f14401e73a92f5996b60249f4758e12fa5ea97cd8ArtifactHash62FA2853"
+          }
+        ],
+        "/AppStack/AssetParameters/36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3Bucket1BC4B57E"
+          }
+        ],
+        "/AppStack/AssetParameters/36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fS3VersionKey227D6648"
+          }
+        ],
+        "/AppStack/AssetParameters/36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18f/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters36f418bbd01ddc91e79fef62f8d08cd06d2e2d1d8c168efa66096f732feea18fArtifactHash0D26FF6D"
+          }
+        ],
+        "/AppStack/AssetParameters/39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3BucketF02B2FA5"
+          }
+        ],
+        "/AppStack/AssetParameters/39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758S3VersionKey0CA0805D"
+          }
+        ],
+        "/AppStack/AssetParameters/39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParameters39aab5202b4ae432aab63a314613e430536ac6e78328503578895aeb92b8d758ArtifactHash19CBA604"
+          }
+        ],
+        "/AppStack/AssetParameters/faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6/S3Bucket": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3BucketD6987400"
+          }
+        ],
+        "/AppStack/AssetParameters/faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6/S3VersionKey": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6S3VersionKey362E601F"
+          }
+        ],
+        "/AppStack/AssetParameters/faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6/ArtifactHash": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AssetParametersfaa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6ArtifactHashDC3F158A"
+          }
+        ],
+        "/AppStack/LoginFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LoginFunctionServiceRole74B42ABA"
+          }
+        ],
+        "/AppStack/LoginFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LoginFunctionServiceRoleDefaultPolicy2FE1C77C"
+          }
+        ],
+        "/AppStack/LoginFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LoginFunction66F090C6"
+          }
+        ],
+        "/AppStack/GetProfileFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetProfileFunctionServiceRole6BDF10E2"
+          }
+        ],
+        "/AppStack/GetProfileFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetProfileFunctionServiceRoleDefaultPolicyE093D831"
+          }
+        ],
+        "/AppStack/GetProfileFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetProfileFunction8A105C24"
+          }
+        ],
+        "/AppStack/UpdateProfileFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UpdateProfileFunctionServiceRole8B8F925E"
+          }
+        ],
+        "/AppStack/UpdateProfileFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UpdateProfileFunctionServiceRoleDefaultPolicy7EA15D9A"
+          }
+        ],
+        "/AppStack/UpdateProfileFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UpdateProfileFunction2A160882"
+          }
+        ],
+        "/AppStack/FollowUserFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FollowUserFunctionServiceRole01DFDF62"
+          }
+        ],
+        "/AppStack/FollowUserFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FollowUserFunctionServiceRoleDefaultPolicy4860485C"
+          }
+        ],
+        "/AppStack/FollowUserFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FollowUserFunctionD86228D7"
+          }
+        ],
+        "/AppStack/UnfollowUserFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UnfollowUserFunctionServiceRole11B22463"
+          }
+        ],
+        "/AppStack/UnfollowUserFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UnfollowUserFunctionServiceRoleDefaultPolicy15962B9C"
+          }
+        ],
+        "/AppStack/UnfollowUserFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UnfollowUserFunction2E9DAACA"
+          }
+        ],
+        "/AppStack/CheckFollowingFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckFollowingFunctionServiceRoleFE87E5F5"
+          }
+        ],
+        "/AppStack/CheckFollowingFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckFollowingFunctionServiceRoleDefaultPolicy2F72D059"
+          }
+        ],
+        "/AppStack/CheckFollowingFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckFollowingFunctionF22CC9B0"
+          }
+        ],
+        "/AppStack/CreatePostFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreatePostFunctionServiceRoleCAC21E42"
+          }
+        ],
+        "/AppStack/CreatePostFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreatePostFunctionServiceRoleDefaultPolicyD597A210"
+          }
+        ],
+        "/AppStack/CreatePostFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreatePostFunction56510812"
+          }
+        ],
+        "/AppStack/GetPostsFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetPostsFunctionServiceRole60206441"
+          }
+        ],
+        "/AppStack/GetPostsFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetPostsFunctionServiceRoleDefaultPolicyB5361734"
+          }
+        ],
+        "/AppStack/GetPostsFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetPostsFunctionC3346FC5"
+          }
+        ],
+        "/AppStack/LikePostFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikePostFunctionServiceRole7F80FB55"
+          }
+        ],
+        "/AppStack/LikePostFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikePostFunctionServiceRoleDefaultPolicyA045F05E"
+          }
+        ],
+        "/AppStack/LikePostFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikePostFunctionEAEFAE85"
+          }
+        ],
+        "/AppStack/CreateCommentFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreateCommentFunctionServiceRoleFF3E614F"
+          }
+        ],
+        "/AppStack/CreateCommentFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreateCommentFunctionServiceRoleDefaultPolicyABFC176C"
+          }
+        ],
+        "/AppStack/CreateCommentFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CreateCommentFunction2CCB21BA"
+          }
+        ],
+        "/AppStack/GetCommentsFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetCommentsFunctionServiceRole3B8AD617"
+          }
+        ],
+        "/AppStack/GetCommentsFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetCommentsFunctionServiceRoleDefaultPolicy86823EBD"
+          }
+        ],
+        "/AppStack/GetCommentsFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GetCommentsFunction51A1C6FC"
+          }
+        ],
+        "/AppStack/LikeCommentFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikeCommentFunctionServiceRole6414DCBD"
+          }
+        ],
+        "/AppStack/LikeCommentFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikeCommentFunctionServiceRoleDefaultPolicyEFE11C2F"
+          }
+        ],
+        "/AppStack/LikeCommentFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LikeCommentFunction5DDE105E"
+          }
+        ],
+        "/AppStack/DeleteCommentFunction/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DeleteCommentFunctionServiceRole00ED93D1"
+          }
+        ],
+        "/AppStack/DeleteCommentFunction/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DeleteCommentFunctionServiceRoleDefaultPolicy7CEF2603"
+          }
+        ],
+        "/AppStack/DeleteCommentFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DeleteCommentFunctionFC7A50A9"
+          }
+        ],
+        "/AppStack/WebsiteBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebsiteBucket75C24D94"
+          }
+        ],
+        "/AppStack/WebsiteBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebsiteBucketPolicyE10E3262"
+          }
+        ],
+        "/AppStack/WebsiteBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "WebsiteBucketAutoDeleteObjectsCustomResource8750E461"
+          }
+        ],
+        "/AppStack/Custom::S3AutoDeleteObjectsCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
+          }
+        ],
+        "/AppStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+          }
+        ],
+        "/AppStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+          }
+        ],
+        "/AppStack/OriginAccessIdentity/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OriginAccessIdentityDF1E3CAC"
+          }
+        ],
+        "/AppStack/Distribution/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Distribution830FAC52"
+          }
+        ],
+        "/AppStack/ViteApiUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ViteApiUrl"
+          }
+        ],
+        "/AppStack/ViteUserPoolId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ViteUserPoolId"
+          }
+        ],
+        "/AppStack/ViteUserPoolClientId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ViteUserPoolClientId"
+          }
+        ],
+        "/AppStack/ViteIdentityPoolId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ViteIdentityPoolId"
+          }
+        ],
+        "/AppStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ]
+      },
+      "displayName": "AppStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    },
+    "aws-cdk-lib/feature-flag-report": {
+      "type": "cdk:feature-flag-report",
+      "properties": {
+        "module": "aws-cdk-lib",
+        "flags": {
+          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
+            "recommendedValue": true,
+            "explanation": "Pass signingProfileName to CfnSigningProfile"
+          },
+          "@aws-cdk/core:newStyleStackSynthesis": {
+            "userValue": false,
+            "recommendedValue": true,
+            "explanation": "Switch to new stack synthesis method which enables CI/CD",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:stackRelativeExports": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Name exports based on the construct paths relative to the stack, rather than the global construct path",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-ecs-patterns:secGroupsDisablesImplicitOpenListener": {
+            "recommendedValue": true,
+            "explanation": "Disable implicit openListener when custom security groups are provided"
+          },
+          "@aws-cdk/aws-rds:lowercaseDbIdentifier": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Force lowercasing of RDS Cluster names in CDK",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Allow adding/removing multiple UsagePlanKeys independently",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeVersionProps": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the  `fn.currentVersion`.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-lambda:recognizeLayerVersion": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the `fn.currentVersion`."
+          },
+          "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have cloudfront distributions use the security policy TLSv1.2_2021 by default.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:checkSecretUsage": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this flag to make it impossible to accidentally use SecretValues in unsafe locations"
+          },
+          "@aws-cdk/core:target-partitions": {
+            "userValue": [
+              "aws",
+              "aws-cn"
+            ],
+            "recommendedValue": [
+              "aws",
+              "aws-cn"
+            ],
+            "explanation": "What regions to include in lookup tables of environment agnostic stacks"
+          },
+          "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "ECS extensions will automatically add an `awslogs` driver if no logging is specified"
+          },
+          "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to have Launch Templates generated by the `InstanceRequireImdsv2Aspect` use unique names."
+          },
+          "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "ARN format used by ECS. In the new ARN format, the cluster name is part of the resource ID."
+          },
+          "@aws-cdk/aws-iam:minimizePolicies": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Minimize IAM policies by combining Statements"
+          },
+          "@aws-cdk/core:validateSnapshotRemovalPolicy": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Error on snapshot removal policies on resources that do not support it."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Generate key aliases that include the stack name"
+          },
+          "@aws-cdk/aws-s3:createDefaultLoggingPolicy": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Enable this feature flag to create an S3 bucket policy by default in cases where an AWS service would automatically create the Policy if one does not exist."
+          },
+          "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Restrict KMS key policy for encrypted Queues a bit more"
+          },
+          "@aws-cdk/aws-apigateway:disableCloudWatchRole": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Make default CloudWatch Role behavior safe for multiple API Gateways in one environment"
+          },
+          "@aws-cdk/core:enablePartitionLiterals": {
+            "userValue": true,
+            "recommendedValue": true,
+            "explanation": "Make ARNs concrete if AWS partition is known"
+          },
+          "@aws-cdk/aws-events:eventsTargetQueueSameAccount": {
+            "recommendedValue": true,
+            "explanation": "Event Rules may only push to encrypted SQS queues in the same account"
+          },
+          "@aws-cdk/aws-ecs:disableExplicitDeploymentControllerForCircuitBreaker": {
+            "recommendedValue": true,
+            "explanation": "Avoid setting the \"ECS\" deployment controller when adding a circuit breaker"
+          },
+          "@aws-cdk/aws-iam:importedRoleStackSafeDefaultPolicyName": {
+            "recommendedValue": true,
+            "explanation": "Enable this feature to create default policy names for imported roles that depend on the stack the role is in."
+          },
+          "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": {
+            "recommendedValue": true,
+            "explanation": "Use S3 Bucket Policy instead of ACLs for Server Access Logging"
+          },
+          "@aws-cdk/aws-route53-patters:useCertificate": {
+            "recommendedValue": true,
+            "explanation": "Use the official `Certificate` resource instead of `DnsValidatedCertificate`"
+          },
+          "@aws-cdk/customresources:installLatestAwsSdkDefault": {
+            "recommendedValue": false,
+            "explanation": "Whether to install the latest SDK by default in AwsCustomResource"
+          },
+          "@aws-cdk/aws-rds:databaseProxyUniqueResourceName": {
+            "recommendedValue": true,
+            "explanation": "Use unique resource name for Database Proxy"
+          },
+          "@aws-cdk/aws-codedeploy:removeAlarmsFromDeploymentGroup": {
+            "recommendedValue": true,
+            "explanation": "Remove CloudWatch alarms from deployment group"
+          },
+          "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": {
+            "recommendedValue": true,
+            "explanation": "Include authorizer configuration in the calculation of the API deployment logical ID."
+          },
+          "@aws-cdk/aws-ec2:launchTemplateDefaultUserData": {
+            "recommendedValue": true,
+            "explanation": "Define user data for a launch template by default when a machine image is provided."
+          },
+          "@aws-cdk/aws-secretsmanager:useAttachedSecretResourcePolicyForSecretTargetAttachments": {
+            "recommendedValue": true,
+            "explanation": "SecretTargetAttachments uses the ResourcePolicy of the attached Secret."
+          },
+          "@aws-cdk/aws-redshift:columnId": {
+            "recommendedValue": true,
+            "explanation": "Whether to use an ID to track Redshift column changes"
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:enableEmrServicePolicyV2": {
+            "recommendedValue": true,
+            "explanation": "Enable AmazonEMRServicePolicy_v2 managed policies"
+          },
+          "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": {
+            "recommendedValue": true,
+            "explanation": "Restrict access to the VPC default security group"
+          },
+          "@aws-cdk/aws-apigateway:requestValidatorUniqueId": {
+            "recommendedValue": true,
+            "explanation": "Generate a unique id for each RequestValidator added to a method"
+          },
+          "@aws-cdk/aws-kms:aliasNameRef": {
+            "recommendedValue": true,
+            "explanation": "KMS Alias name and keyArn will have implicit reference to KMS Key"
+          },
+          "@aws-cdk/aws-kms:applyImportedAliasPermissionsToPrincipal": {
+            "recommendedValue": true,
+            "explanation": "Enable grant methods on Aliases imported by name to use kms:ResourceAliases condition"
+          },
+          "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": {
+            "recommendedValue": true,
+            "explanation": "Generate a launch template when creating an AutoScalingGroup"
+          },
+          "@aws-cdk/core:includePrefixInUniqueNameGeneration": {
+            "recommendedValue": true,
+            "explanation": "Include the stack prefix in the stack name generation process"
+          },
+          "@aws-cdk/aws-efs:denyAnonymousAccess": {
+            "recommendedValue": true,
+            "explanation": "EFS denies anonymous clients accesses"
+          },
+          "@aws-cdk/aws-opensearchservice:enableOpensearchMultiAzWithStandby": {
+            "recommendedValue": true,
+            "explanation": "Enables support for Multi-AZ with Standby deployment for opensearch domains"
+          },
+          "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": {
+            "recommendedValue": true,
+            "explanation": "Enables aws-lambda-nodejs.Function to use the latest available NodeJs runtime as the default"
+          },
+          "@aws-cdk/aws-efs:mountTargetOrderInsensitiveLogicalId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, mount targets will have a stable logicalId that is linked to the associated subnet."
+          },
+          "@aws-cdk/aws-rds:auroraClusterChangeScopeOfInstanceParameterGroupWithEachParameters": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a scope of InstanceParameterGroup for AuroraClusterInstance with each parameters will change."
+          },
+          "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": {
+            "recommendedValue": true,
+            "explanation": "When enabled, will always use the arn for identifiers for CfnSourceApiAssociation in the GraphqlApi construct rather than id."
+          },
+          "@aws-cdk/aws-rds:preventRenderingDeprecatedCredentials": {
+            "recommendedValue": true,
+            "explanation": "When enabled, creating an RDS database cluster from a snapshot will only render credentials for snapshot credentials."
+          },
+          "@aws-cdk/aws-codepipeline-actions:useNewDefaultBranchForCodeCommitSource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the CodeCommit source action is using the default branch name 'main'."
+          },
+          "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the logical ID of a Lambda permission for a Lambda action includes an alarm ID."
+          },
+          "@aws-cdk/aws-codepipeline:crossAccountKeysDefaultValueToFalse": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default value for crossAccountKeys to false."
+          },
+          "@aws-cdk/aws-codepipeline:defaultPipelineTypeToV2": {
+            "recommendedValue": true,
+            "explanation": "Enables Pipeline to set the default pipeline type to V2."
+          },
+          "@aws-cdk/aws-kms:reduceCrossAccountRegionPolicyScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, IAM Policy created from KMS key grant will reduce the resource scope to this key only."
+          },
+          "@aws-cdk/pipelines:reduceAssetRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from PipelineAssetsFileRole trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-eks:nodegroupNameAttribute": {
+            "recommendedValue": true,
+            "explanation": "When enabled, nodegroupName attribute of the provisioned EKS NodeGroup will not have the cluster name prefix."
+          },
+          "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default volume type of the EBS volume will be GP3"
+          },
+          "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": {
+            "recommendedValue": true,
+            "explanation": "When enabled, remove default deployment alarm settings"
+          },
+          "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": {
+            "recommendedValue": false,
+            "explanation": "When enabled, the custom resource used for `AwsCustomResource` will configure the `logApiResponseData` property as true by default"
+          },
+          "@aws-cdk/aws-s3:keepNotificationInImportedBucket": {
+            "recommendedValue": false,
+            "explanation": "When enabled, Adding notifications to a bucket in the current stack will not remove notification from imported stack."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:useNewS3UriParametersForBedrockInvokeModelTask": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use new props for S3 URI field in task definition of state machine for bedrock invoke model.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/core:explicitStackTags": {
+            "recommendedValue": true,
+            "explanation": "When enabled, stack tags need to be assigned explicitly on a Stack."
+          },
+          "@aws-cdk/aws-ecs:enableImdsBlockingDeprecatedFeature": {
+            "recommendedValue": false,
+            "explanation": "When set to true along with canContainersAccessInstanceRole=false in ECS cluster, new updated commands will be added to UserData to block container accessing IMDS. **Applicable to Linux only. IMPORTANT: See [details.](#aws-cdkaws-ecsenableImdsBlockingDeprecatedFeature)**"
+          },
+          "@aws-cdk/aws-ecs:disableEcsImdsBlocking": {
+            "recommendedValue": true,
+            "explanation": "When set to true, CDK synth will throw exception if canContainersAccessInstanceRole is false. **IMPORTANT: See [details.](#aws-cdkaws-ecsdisableEcsImdsBlocking)**"
+          },
+          "@aws-cdk/aws-ecs:reduceEc2FargateCloudWatchPermissions": {
+            "recommendedValue": true,
+            "explanation": "When enabled, we will only grant the necessary permissions when users specify cloudwatch log group through logConfiguration"
+          },
+          "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled will allow you to specify a resource policy per replica, and not copy the source table policy to all replicas"
+          },
+          "@aws-cdk/aws-ec2:ec2SumTImeoutEnabled": {
+            "recommendedValue": true,
+            "explanation": "When enabled, initOptions.timeout and resourceSignalTimeout values will be summed together."
+          },
+          "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a Lambda authorizer Permission created when using GraphqlApi will be properly scoped with a SourceArn."
+          },
+          "@aws-cdk/aws-rds:setCorrectValueForDatabaseInstanceReadReplicaInstanceResourceId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the value of property `instanceResourceId` in construct `DatabaseInstanceReadReplica` will be set to the correct value which is `DbiResourceId` instead of currently `DbInstanceArn`"
+          },
+          "@aws-cdk/core:cfnIncludeRejectComplexResourceUpdateCreatePolicyIntrinsics": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CFN templates added with `cfn-include` will error if the template contains Resource Update or Create policies with CFN Intrinsics that include non-primitive values."
+          },
+          "@aws-cdk/aws-lambda-nodejs:sdkV3ExcludeSmithyPackages": {
+            "recommendedValue": true,
+            "explanation": "When enabled, both `@aws-sdk` and `@smithy` packages will be excluded from the Lambda Node.js 18.x runtime to prevent version mismatches in bundled applications."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:fixRunEcsTaskPolicy": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resource of IAM Run Ecs policy generated by SFN EcsRunTask will reference the definition, instead of constructing ARN."
+          },
+          "@aws-cdk/aws-ec2:bastionHostUseAmazonLinux2023ByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the BastionHost construct will use the latest Amazon Linux 2023 AMI, instead of Amazon Linux 2."
+          },
+          "@aws-cdk/core:aspectStabilization": {
+            "recommendedValue": true,
+            "explanation": "When enabled, a stabilization loop will be run when invoking Aspects during synthesis.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-route53-targets:userPoolDomainNameMethodWithoutCustomResource": {
+            "recommendedValue": true,
+            "explanation": "When enabled, use a new method for DNS Name of user pool domain target without creating a custom resource."
+          },
+          "@aws-cdk/aws-elasticloadbalancingV2:albDualstackWithoutPublicIpv4SecurityGroupRulesDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default security group ingress rules will allow IPv6 ingress from anywhere"
+          },
+          "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the default behaviour of OIDC provider will reject unauthorized connections"
+          },
+          "@aws-cdk/core:enableAdditionalMetadataCollection": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will expand the scope of usage data collected to better inform CDK development and improve communication for security concerns and emerging issues."
+          },
+          "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": {
+            "recommendedValue": false,
+            "explanation": "[Deprecated] When enabled, Lambda will create new inline policies with AddToRolePolicy instead of adding to the Default Policy Statement"
+          },
+          "@aws-cdk/aws-s3:setUniqueReplicationRoleName": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK will automatically generate a unique role name that is used for s3 object replication."
+          },
+          "@aws-cdk/pipelines:reduceStageRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "Remove the root account principal from Stage addActions trust policy",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-events:requireEventBusPolicySid": {
+            "recommendedValue": true,
+            "explanation": "When enabled, grantPutEventsTo() will use resource policies with Statement IDs for service principals."
+          },
+          "@aws-cdk/core:aspectPrioritiesMutating": {
+            "recommendedValue": true,
+            "explanation": "When set to true, Aspects added by the construct library on your behalf will be given a priority of MUTATING."
+          },
+          "@aws-cdk/aws-dynamodb:retainTableReplica": {
+            "recommendedValue": true,
+            "explanation": "When enabled, table replica will be default to the removal policy of source table unless specified otherwise."
+          },
+          "@aws-cdk/cognito:logUserPoolClientSecretValue": {
+            "recommendedValue": false,
+            "explanation": "When disabled, the value of the user pool client secret will not be logged in the custom resource lambda function logs."
+          },
+          "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": {
+            "recommendedValue": true,
+            "explanation": "When enabled, scopes down the trust policy for the cross-account action role",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the resultWriterV2 property of DistributedMap will be used insted of resultWriter"
+          },
+          "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": {
+            "recommendedValue": true,
+            "explanation": "Add an S3 trust policy to a KMS key resource policy for SNS subscriptions."
+          },
+          "@aws-cdk/aws-ec2:requirePrivateSubnetsForEgressOnlyInternetGateway": {
+            "recommendedValue": true,
+            "explanation": "When enabled, the EgressOnlyGateway resource is only created if private subnets are defined in the dual-stack VPC."
+          },
+          "@aws-cdk/aws-ec2-alpha:useResourceIdForVpcV2Migration": {
+            "recommendedValue": false,
+            "explanation": "When enabled, use resource IDs for VPC V2 migration"
+          },
+          "@aws-cdk/aws-s3:publicAccessBlockedByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, setting any combination of options for BlockPublicAccess will automatically set true for any options not defined."
+          },
+          "@aws-cdk/aws-lambda:useCdkManagedLogGroup": {
+            "recommendedValue": true,
+            "explanation": "When enabled, CDK creates and manages loggroup for the lambda function"
+          },
+          "@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault": {
+            "recommendedValue": true,
+            "explanation": "When enabled, Network Load Balancer will be created with a security group by default."
+          },
+          "@aws-cdk/aws-stepfunctions-tasks:httpInvokeDynamicJsonPathEndpoint": {
+            "recommendedValue": true,
+            "explanation": "When enabled, allows using a dynamic apiEndpoint with JSONPath format in HttpInvoke tasks.",
+            "unconfiguredBehavesLike": {
+              "v2": true
+            }
+          },
+          "@aws-cdk/aws-ecs-patterns:uniqueTargetGroupId": {
+            "recommendedValue": true,
+            "explanation": "When enabled, ECS patterns will generate unique target group IDs to prevent conflicts during load balancer replacement"
+          }
+        }
+      }
+    }
+  },
+  "minimumCliVersion": "2.1031.2"
+}
